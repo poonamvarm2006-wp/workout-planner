@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "concurrently": "^10.0.3"
+  },
+  "scripts": {
+    "server": "npm run dev --prefix backend",
+    "client": "npm start --prefix frontend",
+    "both": "concurrently \"npm run server\" \"npm run client\""
+  }
+}
