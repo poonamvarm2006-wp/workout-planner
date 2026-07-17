@@ -1,0 +1,218 @@
+@host=http://localhost:5000
+@token = your_actual_jwt_token_here
+
+
+### Register User
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Deepikaa Gambhir",
+  "email": "Deepikaa@gmail.com",
+  "password": "deepikaa16",
+  
+}
+
+### Login User
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "Deepikaa@gmail.com",
+  "password": "deepikaa16"
+}
+
+### Get Profile
+GET {{host}}/api/auth/profile
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+### Update Profile
+PUT {{host}}/api/auth/profile
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+Content-Type: application/json
+
+{
+  "fullName": "Poonam Varma",
+  "age": 22,
+  "gender": "Female",
+  "height": 160,
+  "weight": 55,
+  "goal": "Weight Loss"
+}
+
+###BMI APIs 
+POST {{host}}/api/bmi/calculate
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+Content-Type: application/json
+
+{
+  "height": 160,
+  "weight": 55
+}
+
+###BMI history
+GET {{host}}/api/bmi/history
+
+### Add Exercise
+POST {{host}}/api/exercise/add
+Content-Type: application/json
+
+{
+  "name":"jump",
+  "category":"legs",
+  "description":"Basic legs Exercise",
+  "sets":3,
+  "reps":15,
+  "duration":"10 min",
+  "difficulty":"Beginner",
+  "caloriesBurned":80
+}
+
+###All Execise
+GET {{host}}/api/exercise/all
+
+### Get Execize
+GET {{host}}/api/exercise/6a5786591c227d916e40f536
+
+###Upadate Execize
+PUT {{host}}/api/exercise/update/6a5786591c227d916e40f536
+Content-Type: application/json
+
+{
+  "name":"Push Up",
+  "category":"Chest",
+  "description":"Updated Exercise",
+  "sets":4,
+  "reps":20,
+  "duration":"15 min",
+  "difficulty":"Intermediate",
+  "caloriesBurned":120
+}
+
+### Delete Execize
+DELETE {{host}}/api/exercise/delete/6a5786591c227d916e40f536
+
+### Add plans
+POST {{host}}/api/plan/add
+Content-Type: application/json
+
+{
+  "day":"Monday",
+  "goal":"Weight Loss",
+  "exercises":[
+    "6a5785741c227d916e40f535",
+    "6a57883f1c227d916e40f538"
+  ]
+}
+
+### All plans
+GET {{host}}/api/plan/all
+
+### Todays plan
+GET {{host}}/api/plan/today
+
+### Update plans
+PUT {{host}}/api/plan/update/6a5788a61c227d916e40f539
+Content-Type: application/json
+
+{
+  "day":"Tuesday",
+  "goal":"Muscle Building",
+  "exercises":[
+    "6a5785741c227d916e40f535",
+    "6a57883f1c227d916e40f538"
+  ]
+}
+
+### Delete Plan
+DELETE {{host}}/api/plan/delete/6a5788a61c227d916e40f539
+
+### plans history
+GET {{host}}/api/history
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+### Add water
+POST {{host}}/api/water/add
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+Content-Type: application/json
+
+{
+  "glasses":3
+}
+
+### History
+GET {{host}}/api/water
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+### Add Sleep
+POST {{host}}/api/sleep/add
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+Content-Type: application/json
+
+{
+  "sleepHours":8,
+  "quality":"Excellent"
+}
+
+### History
+GET {{host}}/api/sleep
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+### calories Calculates 
+POST {{host}}/api/calories/calculate
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+Content-Type: application/json
+
+{
+  "age":22,
+  "gender":"Female",
+  "height":160,
+  "weight":55,
+  "activityLevel":"Moderate",
+  "goal":"Weight Loss"
+}
+
+### History
+GET {{host}}/api/calories/history
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+
+### Add Diet
+POST {{host}}/api/diet/add
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+Content-Type: application/json
+
+{
+  "goal":"Weight Loss",
+  "mealType":"Breakfast",
+  "foodName":"Oats with Milk",
+  "calories":320,
+  "protein":12,
+  "carbs":48,
+  "fats":6
+}
+
+### All Diet
+GET {{host}}/api/diet/all
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+### Recommend
+GET {{host}}/api/diet/recommend
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+
+### Dashboard
+GET {{host}}/api/dashboard
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc3ZmJmM2UyODIyZmE0N2M0YjVhNSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTE5NDY0LCJleHAiOjE3ODQ3MjQyNjR9.QtQYsHdguRiPkFW2u-BHR1ttX4d6aAQnXzX1lv_vkuo
+
+### Admin Dashboard
+GET {{host}}/api/admin/dashboard
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc5MDcwMWMyMjdkOTE2ZTQwZjU0MSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTIzNTQzLCJleHAiOjE3ODQ3MjgzNDN9.BSu5-ziOBOEwhOfkBoU4TuTZaubm_0p1pIWdAZ1sNus
+
+###  Admin
+GET {{host}}/api/admin/users
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc5MDcwMWMyMjdkOTE2ZTQwZjU0MSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTIzNTQzLCJleHAiOjE3ODQ3MjgzNDN9.BSu5-ziOBOEwhOfkBoU4TuTZaubm_0p1pIWdAZ1sNus
+
+### User
+DELETE {{host}}/api/admin/user/6a5790701c227d916e40f541
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTc5MDcwMWMyMjdkOTE2ZTQwZjU0MSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzg0MTIzNTQzLCJleHAiOjE3ODQ3MjgzNDN9.BSu5-ziOBOEwhOfkBoU4TuTZaubm_0p1pIWdAZ1sNus

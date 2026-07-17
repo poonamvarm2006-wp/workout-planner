@@ -1,0 +1,64 @@
+body {
+  background: #f4f6f9;
+  font-family: "Poppins", sans-serif;
+}
+
+.card {
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.btn {
+  border-radius: 10px;
+}
+
+.form-control {
+  border-radius: 10px;
+}
+
+.nav-link:hover {
+  background: rgba(73, 27, 27, 0.2);
+  border-radius: 8px;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: #f4f7fb;
+  font-family: "Poppins", sans-serif;
+}
+
+.card {
+  border-radius: 20px;
+}
+
+.form-control {
+  height: 48px;
+  border-radius: 10px;
+}
+
+.btn {
+  border-radius: 10px;
+  height: 45px;
+}
+
+img {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
